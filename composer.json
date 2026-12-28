@@ -1,0 +1,30 @@
+{
+    "name": "mohamedlaminetbal/laravel-handy",
+    "description": "Handy little tools for Laravel developers.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MohamedLamineTbal\\Handy\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MohamedLamineTbal\\Handy\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MohamedLamineTbal\\Handy\\HandyServiceProvider"
+            ]
+        }
+    }
+}
