@@ -31,7 +31,8 @@ The date changes only in your browser, and it stays changed when you log out.
 
 The calendar is off unless `APP_ENV` is `local`. It also ignores visitors who come from a public internet address.
 
-A proxy or tunnel can hide a visitor's real address, so never use `APP_ENV=local` on a live site.
+This also hides it when you open your local site through a public sharing link. Some proxies don't pass on the visitor's
+address, so never use `APP_ENV=local` on a live site.
 
 ### What follows the chosen date
 

@@ -16,7 +16,7 @@ class UseChosenDate
     public function handle(Request $request, Closure $next)
     {
         // Second lock, in case a live site is left with APP_ENV=local.
-        if (! IpUtils::isPrivateIp($request->ip())) {
+        if (! $this->isOnPrivateNetwork($request)) {
             return $next($request);
         }
 
@@ -39,6 +39,15 @@ class UseChosenDate
         } finally {
             Carbon::setTestNow();
         }
+    }
+
+    private function isOnPrivateNetwork(Request $request): bool
+    {
+        // Behind a proxy, ip() can be the proxy's own address. The visitor's address is then only in this header.
+        $forwardedFor = $request->header('X-Forwarded-For');
+        $addresses = [$request->ip(), ...($forwardedFor ? explode(',', $forwardedFor) : [])];
+
+        return collect($addresses)->every(fn ($address) => IpUtils::isPrivateIp(trim($address)));
     }
 
     private function addBar($response, bool $dateIsChanged): void

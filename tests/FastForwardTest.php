@@ -149,6 +149,26 @@ class FastForwardTest extends TestCase
         $this->get('/page')->assertDontSee('id="fast-forward"', false);
     }
 
+    #[TestWith(['8.8.8.8'])]
+    #[TestWith(['192.168.1.5, 8.8.8.8'])]
+    public function test_visitors_from_the_internet_behind_a_proxy_get_the_real_date_and_no_bar(string $forwardedFor): void
+    {
+        $this->changeDate('2030-06-15');
+        $this->withHeader('X-Forwarded-For', $forwardedFor);
+
+        $this->assertToday(date('Y-m-d'));
+        $this->get('/page')->assertDontSee('id="fast-forward"', false);
+    }
+
+    public function test_a_proxy_on_the_developers_own_network_keeps_the_bar(): void
+    {
+        $this->changeDate('2030-06-15');
+        $this->withHeader('X-Forwarded-For', '192.168.1.5, 127.0.0.1');
+
+        $this->assertToday('2030-06-15');
+        $this->get('/page')->assertSee('id="fast-forward"', false);
+    }
+
     public function test_it_is_off_outside_the_local_environment(): void
     {
         $this->environment = 'production';
