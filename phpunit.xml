@@ -5,7 +5,7 @@
          cacheDirectory=".phpunit.cache"
          colors="true">
     <testsuites>
-        <testsuite name="Laravel Handy">
+        <testsuite name="Laravel Fast Forward">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

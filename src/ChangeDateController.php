@@ -1,6 +1,6 @@
 <?php
 
-namespace MohamedLamineTbal\Handy;
+namespace MohamedLamineTbal\FastForward;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

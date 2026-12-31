@@ -1,6 +1,6 @@
 <?php
 
-namespace MohamedLamineTbal\Handy;
+namespace MohamedLamineTbal\FastForward;
 
 use Illuminate\Queue\Connectors\DatabaseConnector;
 use Illuminate\Queue\DatabaseQueue;

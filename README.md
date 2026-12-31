@@ -1,25 +1,23 @@
-# Laravel Handy
+# Laravel Fast Forward
 
-Handy little tools for Laravel developers.
-
-- [Fast Forward](#fast-forward): see your app on another day, without waiting for it.
+See your local Laravel app on another day, without waiting for it.
 
 ## Install
 
 You need PHP 8.3 or newer and Laravel 12 or 13.
 
 ```bash
-composer require --dev mohamedlaminetbal/laravel-handy
+composer require --dev mohamedlaminetbal/laravel-fast-forward
 ```
 
 There is nothing to set up.
 
-## Fast Forward
+## What it does
 
 Fast Forward adds a small calendar to the bottom right corner of your local site. Pick a day and your app acts as if it
 is that day. Use it to check what happens when a free trial ends, an invoice is due or a booking starts.
 
-### Use
+## Use
 
 - Click the calendar and pick a day, ahead or back. Your app jumps there right away.
 - The calendar gets a yellow border while the date is changed.
@@ -27,14 +25,14 @@ is that day. Use it to check what happens when a free trial ends, an invoice is 
 
 The date changes only in your browser, and it stays changed when you log out.
 
-### It only runs on your computer
+## It only runs on your computer
 
 The calendar is off unless `APP_ENV` is `local`. It also ignores visitors who come from a public internet address.
 
 This also hides it when you open your local site through a public sharing link. Some proxies don't pass on the visitor's
 address, so never use `APP_ENV=local` on a live site.
 
-### What follows the chosen date
+## What follows the chosen date
 
 | Follows the chosen date | Stays on the real date |
 | --- | --- |
@@ -43,7 +41,7 @@ address, so never use `APP_ENV=local` on a live site.
 | `created_at` and `updated_at` | JavaScript in the browser |
 | Routes in the `web` middleware group | API routes, Artisan commands, the scheduler and queued jobs |
 
-### Known limits
+## Known limits
 
 - Records you save while the date is changed keep that date.
 - When you jump ahead, cached items that expire before the chosen date are gone, even after you go back to today.

@@ -1,6 +1,6 @@
 <?php
 
-namespace MohamedLamineTbal\Handy\Tests;
+namespace MohamedLamineTbal\FastForward\Tests;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Http\Kernel;
@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
-use MohamedLamineTbal\Handy\HandyServiceProvider;
-use MohamedLamineTbal\Handy\UseChosenDate;
+use MohamedLamineTbal\FastForward\FastForwardServiceProvider;
+use MohamedLamineTbal\FastForward\UseChosenDate;
 use Orchestra\Testbench\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -22,7 +22,7 @@ class FastForwardTest extends TestCase
 
     protected function getPackageProviders($app): array
     {
-        return [HandyServiceProvider::class];
+        return [FastForwardServiceProvider::class];
     }
 
     protected function defineEnvironment($app): void

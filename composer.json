@@ -1,6 +1,6 @@
 {
-    "name": "mohamedlaminetbal/laravel-handy",
-    "description": "Handy little tools for Laravel developers.",
+    "name": "mohamedlaminetbal/laravel-fast-forward",
+    "description": "See your local Laravel app on another day.",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -12,18 +12,18 @@
     },
     "autoload": {
         "psr-4": {
-            "MohamedLamineTbal\\Handy\\": "src/"
+            "MohamedLamineTbal\\FastForward\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "MohamedLamineTbal\\Handy\\Tests\\": "tests/"
+            "MohamedLamineTbal\\FastForward\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "MohamedLamineTbal\\Handy\\HandyServiceProvider"
+                "MohamedLamineTbal\\FastForward\\FastForwardServiceProvider"
             ]
         }
     }

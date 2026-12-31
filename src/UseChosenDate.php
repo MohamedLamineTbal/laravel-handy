@@ -1,6 +1,6 @@
 <?php
 
-namespace MohamedLamineTbal\Handy;
+namespace MohamedLamineTbal\FastForward;
 
 use Carbon\CarbonInterface;
 use Closure;
@@ -63,7 +63,7 @@ class UseChosenDate
             return;
         }
 
-        $bar = view('handy::fast-forward', ['dateIsChanged' => $dateIsChanged])->render();
+        $bar = view('fast-forward::fast-forward', ['dateIsChanged' => $dateIsChanged])->render();
 
         $response->setContent(substr_replace($html, $bar, $bodyEnd, 0));
     }
